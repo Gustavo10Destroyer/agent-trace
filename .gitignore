@@ -1,6 +1,12 @@
 # Por padrão, a raiz é privada. Inclua aqui apenas arquivos destinados ao Git.
 /*
 !/.gitignore
+!/.prettierrc.json
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/quality.yml
 
 # Aplicação web e os arquivos necessários para compilar em um clone limpo.
 !/web/
@@ -14,6 +20,9 @@
 !/web/public/
 /web/public/*
 !/web/public/favicon.svg
+!/web/tests/
+/web/tests/*
+!/web/tests/cursor-plan.test.ts
 !/web/src/
 /web/src/*
 !/web/src/App.tsx
@@ -64,6 +73,9 @@
 !/codex-marketplace/
 /codex-marketplace/*
 !/codex-marketplace/README.md
+!/codex-marketplace/tests/
+/codex-marketplace/tests/*
+!/codex-marketplace/tests/plugin.test.mjs
 !/codex-marketplace/.agents/
 /codex-marketplace/.agents/*
 !/codex-marketplace/.agents/plugins/
