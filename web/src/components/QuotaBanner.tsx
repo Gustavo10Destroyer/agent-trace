@@ -71,13 +71,9 @@ export function QuotaBanner({
   if (!current) return null;
 
   const title =
-    (current.phase ? PHASE_TITLES[current.phase] : null) ??
-    TITLES[current.scope] ??
-    "Limite de uso atingido";
+    (current.phase ? PHASE_TITLES[current.phase] : null) ?? TITLES[current.scope] ?? "Limite de uso atingido";
   const reset =
-    current.reset_at && current.reset_at > now
-      ? `renova em ${humanDuration(current.reset_at - now)}`
-      : null;
+    current.reset_at && current.reset_at > now ? `renova em ${humanDuration(current.reset_at - now)}` : null;
   const detail =
     current.message?.trim() ||
     "O provedor recusou novas chamadas até a cota renovar. Troque de modelo ou aguarde para continuar.";
@@ -106,9 +102,7 @@ export function QuotaBanner({
             </span>
           )}
           {current.attempts > 0 && (
-            <span className="text-[10px] font-normal text-amber-200/70">
-              tentativa {current.attempts}
-            </span>
+            <span className="text-[10px] font-normal text-amber-200/70">tentativa {current.attempts}</span>
           )}
           {reset && !busy && <span className="text-[10px] font-normal text-amber-200/70">{reset}</span>}
         </p>

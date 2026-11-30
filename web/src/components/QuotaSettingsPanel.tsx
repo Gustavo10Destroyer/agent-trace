@@ -29,9 +29,7 @@ function Toggle({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={`mt-0.5 flex h-5 w-9 shrink-0 items-center rounded-full border p-0.5 transition ${
-          checked
-            ? "border-emerald-400/40 bg-emerald-400/30"
-            : "border-white/10 bg-black/40"
+          checked ? "border-emerald-400/40 bg-emerald-400/30" : "border-white/10 bg-black/40"
         } disabled:cursor-not-allowed`}
       >
         <span

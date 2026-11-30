@@ -39,15 +39,13 @@ export function WorkspacePicker({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState(false);
 
-  const sorted = useMemo(
-    () => workspaces.slice().sort((a, b) => a.name.localeCompare(b.name, "pt-BR")),
-    [workspaces],
-  );
+  const sorted = useMemo(() => workspaces.slice().sort((a, b) => a.name.localeCompare(b.name, "pt-BR")), [workspaces]);
 
   const active = useMemo(
-    () => (value && value !== NO_WORKSPACE
-      ? (workspaces.find((workspace) => workspace.name.toLowerCase() === value.toLowerCase()) ?? null)
-      : null),
+    () =>
+      value && value !== NO_WORKSPACE
+        ? (workspaces.find((workspace) => workspace.name.toLowerCase() === value.toLowerCase()) ?? null)
+        : null,
     [value, workspaces],
   );
 
@@ -182,7 +180,9 @@ function WorkspaceDialog({
       });
       onClose();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : editing ? "falha ao editar workspace" : "falha ao criar workspace");
+      setError(
+        cause instanceof Error ? cause.message : editing ? "falha ao editar workspace" : "falha ao criar workspace",
+      );
       setSaving(false);
     }
   };

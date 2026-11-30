@@ -59,7 +59,11 @@ export function QuestionBanner({
                 : `Pergunta respondida${agentsById.get(resolved.agent_id) ? ` — ${agentsById.get(resolved.agent_id)!.name} seguiu em frente` : ""}.`}
               {resolved.answer ? <span className="ml-1 text-emerald-300/80">“{resolved.answer}”</span> : null}
             </span>
-            <button type="button" onClick={onDismissResolved} className="rounded p-1 text-emerald-300/70 hover:bg-white/5 hover:text-emerald-100">
+            <button
+              type="button"
+              onClick={onDismissResolved}
+              className="rounded p-1 text-emerald-300/70 hover:bg-white/5 hover:text-emerald-100"
+            >
               <Icon name="close" size={13} />
             </button>
           </motion.div>

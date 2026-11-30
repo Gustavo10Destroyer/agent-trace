@@ -90,12 +90,8 @@ function mergeEvents(current: TraceEvent[], incoming: TraceEvent[]): TraceEvent[
 function applySnapshot(previous: TraceState, snapshot: Snapshot, replace: boolean): TraceState {
   const events = replace ? snapshot.events : mergeEvents(previous.events, snapshot.events);
   return {
-    agents: replace
-      ? snapshot.agents
-      : mergeById(previous.agents, snapshot.agents),
-    sessions: replace
-      ? snapshot.sessions
-      : mergeById(previous.sessions, snapshot.sessions),
+    agents: replace ? snapshot.agents : mergeById(previous.agents, snapshot.agents),
+    sessions: replace ? snapshot.sessions : mergeById(previous.sessions, snapshot.sessions),
     events,
     questions: replace ? snapshot.questions : mergeById(previous.questions, snapshot.questions),
     projects: snapshot.projects,
@@ -130,17 +126,11 @@ function applyArchiveChange(
   item: ArchivedItem | null,
 ): ArchivedItem[] {
   if (!item) return archive;
-  const without = archive.filter(
-    (current) => !(current.type === item.type && current.id === item.id),
-  );
+  const without = archive.filter((current) => !(current.type === item.type && current.id === item.id));
   return action === "archived" ? [item, ...without] : without;
 }
 
-function patchBoardData(
-  state: TraceState,
-  boardId: string,
-  update: (data: BoardData) => BoardData,
-): TraceState {
+function patchBoardData(state: TraceState, boardId: string, update: (data: BoardData) => BoardData): TraceState {
   const data = state.boardData[boardId];
   if (!data) return state;
   return { ...state, boardData: { ...state.boardData, [boardId]: update(data) } };
@@ -212,11 +202,17 @@ export interface TraceApi {
   renameAgent: (agentId: string, patch: { name?: string; color?: string; avatar?: string | null }) => void;
   pin: (eventId: number, pinned: boolean) => void;
   createWorkspace: (input: WorkspaceInput) => Promise<WorkspaceSummary>;
-  updateWorkspace: (workspaceId: string, patch: { name?: string; description?: string | null }) => Promise<WorkspaceSummary>;
+  updateWorkspace: (
+    workspaceId: string,
+    patch: { name?: string; description?: string | null },
+  ) => Promise<WorkspaceSummary>;
   setWorkspacePath: (workspaceId: string, path: string) => Promise<WorkspaceSummary>;
   loadBoard: (boardId: string) => Promise<BoardData>;
   createBoard: (input: BoardInput) => Promise<BoardData>;
-  updateBoard: (boardId: string, patch: { name?: string; description?: string | null; project?: string | null }) => Promise<Board>;
+  updateBoard: (
+    boardId: string,
+    patch: { name?: string; description?: string | null; project?: string | null },
+  ) => Promise<Board>;
   deleteBoard: (boardId: string) => Promise<void>;
   createList: (boardId: string, title: string, position?: number) => Promise<BoardList>;
   updateList: (listId: string, patch: { title?: string; position?: number }) => Promise<BoardList>;
@@ -362,9 +358,7 @@ export function useTrace(): TraceApi {
         case "event_updated": {
           setState((previous) => ({
             ...previous,
-            events: previous.events.map((event) =>
-              event.id === payload.event.id ? payload.event : event,
-            ),
+            events: previous.events.map((event) => (event.id === payload.event.id ? payload.event : event)),
           }));
           break;
         }
@@ -381,9 +375,7 @@ export function useTrace(): TraceApi {
           setState((previous) => ({
             ...previous,
             sessions: previous.sessions.some((session) => session.id === payload.session.id)
-              ? previous.sessions.map((session) =>
-                  session.id === payload.session.id ? payload.session : session,
-                )
+              ? previous.sessions.map((session) => (session.id === payload.session.id ? payload.session : session))
               : [...previous.sessions, payload.session],
           }));
           break;
@@ -609,11 +601,14 @@ export function useTrace(): TraceApi {
   // not lose the session while it sits in the background.
   useEffect(() => {
     if (auth?.mode !== "remote" || !auth.authenticated) return;
-    const timer = setInterval(() => {
-      void refreshSession().then((ok) => {
-        if (!ok) void refreshAuthRef.current?.();
-      });
-    }, 12 * 60 * 60 * 1000);
+    const timer = setInterval(
+      () => {
+        void refreshSession().then((ok) => {
+          if (!ok) void refreshAuthRef.current?.();
+        });
+      },
+      12 * 60 * 60 * 1000,
+    );
     return () => clearInterval(timer);
   }, [auth?.mode, auth?.authenticated]);
 
@@ -816,15 +811,12 @@ export function useTrace(): TraceApi {
     });
   }, []);
 
-  const applyArchived = useCallback(
-    (action: "archived" | "restored" | "deleted", item: ArchivedItem | null) => {
-      setState((previous) => ({
-        ...previous,
-        archive: applyArchiveChange(previous.archive, action, item),
-      }));
-    },
-    [],
-  );
+  const applyArchived = useCallback((action: "archived" | "restored" | "deleted", item: ArchivedItem | null) => {
+    setState((previous) => ({
+      ...previous,
+      archive: applyArchiveChange(previous.archive, action, item),
+    }));
+  }, []);
 
   const archiveItem = useCallback(
     async (type: ArchiveItemType, id: string) => {
@@ -840,10 +832,10 @@ export function useTrace(): TraceApi {
 
   const restoreArchived = useCallback(
     async (type: ArchiveItemType, id: string) => {
-      const { item } = await api<{ item: ArchivedItem }>(
-        `/api/archive/${type}/${encodeURIComponent(id)}/restore`,
-        { method: "POST", body: JSON.stringify({}) },
-      );
+      const { item } = await api<{ item: ArchivedItem }>(`/api/archive/${type}/${encodeURIComponent(id)}/restore`, {
+        method: "POST",
+        body: JSON.stringify({}),
+      });
       applyArchived("restored", item);
       return item;
     },
@@ -852,10 +844,9 @@ export function useTrace(): TraceApi {
 
   const deleteArchived = useCallback(
     async (type: ArchiveItemType, id: string) => {
-      const { item } = await api<{ item: ArchivedItem }>(
-        `/api/archive/${type}/${encodeURIComponent(id)}`,
-        { method: "DELETE" },
-      );
+      const { item } = await api<{ item: ArchivedItem }>(`/api/archive/${type}/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
       applyArchived("deleted", item);
       return item;
     },
@@ -892,10 +883,10 @@ export function useTrace(): TraceApi {
   );
 
   const approveAccess = useCallback(async (userId: string, permission: Permission) => {
-    const { user } = await api<{ user: RemoteUser }>(
-      `/api/access/requests/${encodeURIComponent(userId)}/approve`,
-      { method: "POST", body: JSON.stringify({ permission }) },
-    );
+    const { user } = await api<{ user: RemoteUser }>(`/api/access/requests/${encodeURIComponent(userId)}/approve`, {
+      method: "POST",
+      body: JSON.stringify({ permission }),
+    });
     setAccess((previous) => ({
       pending: previous.pending.filter((item) => item.id !== user.id),
       users: upsertById(previous.users, user),
@@ -903,10 +894,10 @@ export function useTrace(): TraceApi {
   }, []);
 
   const rejectAccess = useCallback(async (userId: string) => {
-    const { user } = await api<{ user: RemoteUser }>(
-      `/api/access/requests/${encodeURIComponent(userId)}/reject`,
-      { method: "POST", body: JSON.stringify({}) },
-    );
+    const { user } = await api<{ user: RemoteUser }>(`/api/access/requests/${encodeURIComponent(userId)}/reject`, {
+      method: "POST",
+      body: JSON.stringify({}),
+    });
     setAccess((previous) => ({
       pending: previous.pending.filter((item) => item.id !== user.id),
       users: upsertById(previous.users, user),
@@ -914,10 +905,10 @@ export function useTrace(): TraceApi {
   }, []);
 
   const setAccessPermission = useCallback(async (userId: string, permission: Permission) => {
-    const { user } = await api<{ user: RemoteUser }>(
-      `/api/access/users/${encodeURIComponent(userId)}`,
-      { method: "PATCH", body: JSON.stringify({ permission }) },
-    );
+    const { user } = await api<{ user: RemoteUser }>(`/api/access/users/${encodeURIComponent(userId)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ permission }),
+    });
     setAccess((previous) => ({
       ...previous,
       users: upsertById(previous.users, user),
@@ -925,10 +916,9 @@ export function useTrace(): TraceApi {
   }, []);
 
   const revokeAccess = useCallback(async (userId: string) => {
-    const { user } = await api<{ ok: boolean; user: RemoteUser }>(
-      `/api/access/users/${encodeURIComponent(userId)}`,
-      { method: "DELETE" },
-    );
+    const { user } = await api<{ ok: boolean; user: RemoteUser }>(`/api/access/users/${encodeURIComponent(userId)}`, {
+      method: "DELETE",
+    });
     setAccess((previous) => ({
       pending: previous.pending.filter((item) => item.id !== user.id),
       users: upsertById(previous.users, user),

@@ -3,8 +3,7 @@ import type { AuthInfo, Permission, RemoteUser } from "../types";
 // The agent token is accepted as a one-session convenience (`?token=...`), but
 // it is deliberately not persisted: remote browsers must use the approval flow
 // and their HttpOnly session cookies.
-export const authToken: string | undefined =
-  new URLSearchParams(window.location.search).get("token") ?? undefined;
+export const authToken: string | undefined = new URLSearchParams(window.location.search).get("token") ?? undefined;
 
 export class ApiError extends Error {
   readonly status: number;
@@ -85,10 +84,7 @@ export async function apiNoAuth<T>(path: string, init?: RequestInit): Promise<T>
   return (await response.json()) as T;
 }
 
-export async function downloadExport(params: {
-  sessionId?: string | null;
-  agentIds?: string[];
-}): Promise<void> {
+export async function downloadExport(params: { sessionId?: string | null; agentIds?: string[] }): Promise<void> {
   const query = new URLSearchParams();
   if (params.sessionId) query.set("session_id", params.sessionId);
   if (params.agentIds && params.agentIds.length > 0) query.set("agent_ids", params.agentIds.join(","));

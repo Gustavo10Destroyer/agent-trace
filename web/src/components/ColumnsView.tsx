@@ -81,10 +81,7 @@ export function ColumnsView({
     return map;
   }, [events]);
 
-  const columns = useMemo(
-    () => agents.filter((agent) => (groups.get(agent.id)?.length ?? 0) > 0),
-    [agents, groups],
-  );
+  const columns = useMemo(() => agents.filter((agent) => (groups.get(agent.id)?.length ?? 0) > 0), [agents, groups]);
 
   const [mobileAgent, setMobileAgent] = useState<string | null>(null);
   const activeMobile = columns.find((agent) => agent.id === mobileAgent) ?? columns[0] ?? null;

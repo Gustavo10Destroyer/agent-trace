@@ -260,9 +260,7 @@ export function CardDialog({
             </select>
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              Posição
-            </span>
+            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-slate-500">Posição</span>
             <input
               value={position}
               onChange={(event) => setPosition(event.target.value.replace(/[^\d]/g, ""))}
@@ -288,7 +286,13 @@ export function CardDialog({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/[0.06] pt-3 text-[11px] text-slate-500">
           <span className="inline-flex items-center gap-1.5">
-            {creator ? <Avatar agent={creator} size={18} /> : <span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-white/10 text-[9px] text-slate-400">EU</span>}
+            {creator ? (
+              <Avatar agent={creator} size={18} />
+            ) : (
+              <span className="grid h-[18px] w-[18px] place-items-center rounded-full bg-white/10 text-[9px] text-slate-400">
+                EU
+              </span>
+            )}
             criado por {creator?.name ?? "você"}
           </span>
           {updater && updater.id !== creator?.id && (
@@ -299,7 +303,9 @@ export function CardDialog({
           <span className="ml-auto">atualizado em {dateLabel(card.updated_at)}</span>
         </div>
 
-        {error && <p className="rounded-lg border border-red-400/20 bg-red-400/5 px-3 py-2 text-xs text-red-300">{error}</p>}
+        {error && (
+          <p className="rounded-lg border border-red-400/20 bg-red-400/5 px-3 py-2 text-xs text-red-300">{error}</p>
+        )}
       </div>
     </Modal>
   );

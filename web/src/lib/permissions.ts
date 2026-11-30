@@ -66,26 +66,24 @@ export function can(permission: Permission, action: Action): boolean {
 /** Order used by the permission pickers (least to most powerful). */
 export const REMOTE_PERMISSION_OPTIONS: readonly Permission[] = ["read", "moderate", "full"];
 
-export const PERMISSION_META: Record<
-  Permission,
-  { label: string; short: string; description: string; color: string }
-> = {
-  read: {
-    label: "Somente leitura",
-    short: "leitura",
-    description: "Vê a timeline e os quadros, sem alterar nada.",
-    color: "#94a3b8",
-  },
-  moderate: {
-    label: "Acesso moderado",
-    short: "moderado",
-    description: "Cria e move cards, adiciona listas e responde perguntas.",
-    color: "#60a5fa",
-  },
-  full: {
-    label: "Acesso total",
-    short: "total",
-    description: "Edita e arquiva cards, quadros e listas.",
-    color: "#34d399",
-  },
-};
+export const PERMISSION_META: Record<Permission, { label: string; short: string; description: string; color: string }> =
+  {
+    read: {
+      label: "Somente leitura",
+      short: "leitura",
+      description: "Vê a timeline e os quadros, sem alterar nada.",
+      color: "#94a3b8",
+    },
+    moderate: {
+      label: "Acesso moderado",
+      short: "moderado",
+      description: "Cria e move cards, adiciona listas e responde perguntas.",
+      color: "#60a5fa",
+    },
+    full: {
+      label: "Acesso total",
+      short: "total",
+      description: "Edita e arquiva cards, quadros e listas.",
+      color: "#34d399",
+    },
+  };

@@ -145,8 +145,8 @@ export function JoinPage({
             <div className="p-5 sm:p-6">
               <h2 className="text-base font-semibold tracking-tight text-slate-100">Pedir acesso</h2>
               <p className="mt-1.5 text-[12px] leading-relaxed text-slate-500">
-                Esta conexão vem de outro dispositivo. O host precisa aprovar seu pedido antes de mostrar a timeline e os
-                quadros. Você escolhe só o nome; o nível de permissão é definido por ele.
+                Esta conexão vem de outro dispositivo. O host precisa aprovar seu pedido antes de mostrar a timeline e
+                os quadros. Você escolhe só o nome; o nível de permissão é definido por ele.
               </p>
 
               <label className="mt-5 block">
@@ -239,13 +239,17 @@ export function JoinPage({
                 </span>
                 <div>
                   <h2 className="text-sm font-semibold text-slate-100">
-                    {phase === "expired" ? "Pedido expirado" : phase === "revoked" ? "Acesso encerrado" : "Pedido recusado"}
+                    {phase === "expired"
+                      ? "Pedido expirado"
+                      : phase === "revoked"
+                        ? "Acesso encerrado"
+                        : "Pedido recusado"}
                   </h2>
                   <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">
                     {phase === "revoked"
                       ? "O host removeu seu acesso. Se precisar de novo, envie outro pedido."
                       : phase === "expired"
-                        ? message ?? "Envie um novo pedido para o host."
+                        ? (message ?? "Envie um novo pedido para o host.")
                         : "O host não liberou esta conexão. Você pode tentar novamente."}
                   </p>
                 </div>

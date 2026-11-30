@@ -27,9 +27,11 @@ export function contextFrom(input) {
 
 export class DaemonError extends Error {
   constructor(status) {
-    super(status === 401 || status === 403
-      ? `Acesso ao Agent Trace recusado (HTTP ${status}). Confira AGENT_TRACE_URL e AGENT_TRACE_TOKEN.`
-      : `O daemon do Agent Trace respondeu com HTTP ${status}.`);
+    super(
+      status === 401 || status === 403
+        ? `Acesso ao Agent Trace recusado (HTTP ${status}). Confira AGENT_TRACE_URL e AGENT_TRACE_TOKEN.`
+        : `O daemon do Agent Trace respondeu com HTTP ${status}.`,
+    );
     this.status = status;
   }
 }

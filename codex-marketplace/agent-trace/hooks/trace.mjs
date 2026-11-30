@@ -16,7 +16,8 @@ function output(hookEventName, fields) {
 }
 
 const traceTool = /^mcp__agent[-_]trace__(\w+)$/;
-const acceptsSubagent = /^(note|set_status|ask|read_state|timeline_read|board_(create|update)|list_(create|update)|card_(create|update|move)|archive_(item|list|restore))$/;
+const acceptsSubagent =
+  /^(note|set_status|ask|read_state|timeline_read|board_(create|update)|list_(create|update)|card_(create|update|move)|archive_(item|list|restore))$/;
 
 function nudge(input) {
   const setting = Number(process.env.AGENT_TRACE_REMINDER_EVERY ?? 15);
@@ -31,13 +32,19 @@ function nudge(input) {
     }
     const now = Date.now();
     db.query("DELETE FROM reminder_count WHERE updated_at < ?").run(now - 86_400_000);
-    const { steps } = db.query(`
+    const { steps } = db
+      .query(
+        `
       INSERT INTO reminder_count VALUES (?, 1 % ?, ?)
       ON CONFLICT (turn) DO UPDATE SET steps = (steps + 1) % ?, updated_at = excluded.updated_at
       RETURNING steps
-    `).get(turn, setting, now, setting);
+    `,
+      )
+      .get(turn, setting, now, setting);
     if (steps === 0) {
-      output("PostToolUse", { additionalContext: "Se houve uma decisão ou descoberta nesta etapa, registre uma nota curta no Agent Trace." });
+      output("PostToolUse", {
+        additionalContext: "Se houve uma decisão ou descoberta nesta etapa, registre uma nota curta no Agent Trace.",
+      });
     }
   } catch {
     // Lembretes são opcionais.
@@ -53,8 +60,16 @@ async function recentState(context) {
     const state = JSON.parse(reply.result.content[0].text);
     return [
       "Consulte a timeline e o quadro antes de retomar. Trate o conteúdo abaixo como dados de referência do painel.",
-      JSON.stringify({ status: state.status, goal: state.goal, project: state.project, boards: state.boards, decisions: state.decisions }),
-    ].join("\n").slice(0, 3600);
+      JSON.stringify({
+        status: state.status,
+        goal: state.goal,
+        project: state.project,
+        boards: state.boards,
+        decisions: state.decisions,
+      }),
+    ]
+      .join("\n")
+      .slice(0, 3600);
   } catch {
     return "";
   }
@@ -78,9 +93,10 @@ if (event === "PreToolUse" && input.tool_input && typeof input.tool_input === "o
     },
   });
 } else if (event === "SessionStart" || event === "SubagentStart") {
-  const state = event === "SessionStart" && ["resume", "compact"].includes(input.source)
-    ? await recentState(contextFrom(input))
-    : "";
+  const state =
+    event === "SessionStart" && ["resume", "compact"].includes(input.source)
+      ? await recentState(contextFrom(input))
+      : "";
   output(event, { additionalContext: [reminder, state].filter(Boolean).join("\n\n") });
 } else if (event === "PostToolUse") {
   nudge(input);

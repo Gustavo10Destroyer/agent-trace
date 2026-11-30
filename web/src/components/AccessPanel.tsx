@@ -122,10 +122,7 @@ export function AccessPanel({
               {access.pending.map((user) => {
                 const choice = pendingChoice[user.id] ?? "read";
                 return (
-                  <div
-                    key={user.id}
-                    className="rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-3"
-                  >
+                  <div key={user.id} className="rounded-xl border border-amber-300/20 bg-amber-300/[0.04] p-3">
                     <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-[13px] font-semibold text-slate-100">{user.display_name}</p>
@@ -201,9 +198,7 @@ export function AccessPanel({
                     <PermissionSelect
                       value={user.permission}
                       disabled={busy === user.id}
-                      onChange={(permission) =>
-                        void run(user.id, () => onSetPermission(user.id, permission))
-                      }
+                      onChange={(permission) => void run(user.id, () => onSetPermission(user.id, permission))}
                     />
                     <button
                       type="button"
@@ -236,9 +231,7 @@ export function AccessPanel({
                   <span className="text-[10px] text-slate-600">{user.ip ?? "—"}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[9px] ${
-                      user.status === "rejected"
-                        ? "bg-red-400/10 text-red-300"
-                        : "bg-white/[0.06] text-slate-400"
+                      user.status === "rejected" ? "bg-red-400/10 text-red-300" : "bg-white/[0.06] text-slate-400"
                     }`}
                   >
                     {statusLabel(user)}

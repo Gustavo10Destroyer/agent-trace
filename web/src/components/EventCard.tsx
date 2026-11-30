@@ -47,13 +47,17 @@ export function EventCard({
           >
             {relativeTime(event.ts)}
           </span>
-          <span className="hidden text-[11px] tabular-nums text-slate-600 group-hover:inline">· {clockTime(event.ts)}</span>
+          <span className="hidden text-[11px] tabular-nums text-slate-600 group-hover:inline">
+            · {clockTime(event.ts)}
+          </span>
           {onPin && (
             <button
               type="button"
               onClick={() => onPin(event.id, !event.pinned)}
               className={`ml-1 rounded-md p-1 transition ${
-                event.pinned ? "text-amber-300" : "text-slate-600 opacity-0 hover:text-amber-300 group-hover:opacity-100"
+                event.pinned
+                  ? "text-amber-300"
+                  : "text-slate-600 opacity-0 hover:text-amber-300 group-hover:opacity-100"
               }`}
               title={event.pinned ? "Desafixar" : "Fixar no painel de decisões"}
             >

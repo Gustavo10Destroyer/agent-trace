@@ -8,7 +8,9 @@ const pending = new Map();
 const protocolVersions = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const send = (reply) => process.stdout.write(JSON.stringify(reply) + "\n");
 const errorResult = (text) => ({ isError: true, content: [{ type: "text", text }] });
-const queued = { content: [{ type: "text", text: "Ação guardada na fila local. O painel ainda não confirmou a escrita." }] };
+const queued = {
+  content: [{ type: "text", text: "Ação guardada na fila local. O painel ainda não confirmou a escrita." }],
+};
 const storage = openStorage();
 const queue = storage && createQueue(storage);
 const flushTimer = queue && setInterval(queue.flush, 30_000);
@@ -38,7 +40,8 @@ async function respond(request) {
       protocolVersion: protocolVersions.includes(version) ? version : protocolVersions[0],
       capabilities: { tools: {} },
       serverInfo: { name: "agent-trace", version: "0.1.0" },
-      instructions: "Registre decisões e status com note e set_status. Consulte e acompanhe o trabalho com os quadros kanban.",
+      instructions:
+        "Registre decisões e status com note e set_status. Consulte e acompanhe o trabalho com os quadros kanban.",
     });
     return;
   }
@@ -46,9 +49,8 @@ async function respond(request) {
   if (method !== "tools/list" && method !== "tools/call") return fail(-32601, "Método indisponível");
 
   const context = setupContext(request);
-  const askTimeout = params?.name === "ask"
-    ? Math.min(86_400, Math.max(5, Number(params.arguments?.timeout_s) || 600))
-    : 5;
+  const askTimeout =
+    params?.name === "ask" ? Math.min(86_400, Math.max(5, Number(params.arguments?.timeout_s) || 600)) : 5;
   const controller = new AbortController();
   const signal = AbortSignal.any([controller.signal, AbortSignal.timeout((askTimeout + 2) * 1000)]);
   pending.set(id, controller);
@@ -62,7 +64,11 @@ async function respond(request) {
     }
     const response = await post(url, request, signal);
     if (method === "tools/list" && response.result && !params?.cursor) {
-      try { queue?.cacheCatalog(response.result); } catch { /* Catálogo offline opcional. */ }
+      try {
+        queue?.cacheCatalog(response.result);
+      } catch {
+        /* Catálogo offline opcional. */
+      }
     }
     if (!controller.signal.aborted) send(response);
   } catch (error) {
@@ -80,10 +86,12 @@ async function respond(request) {
         // Preserve the original failure if the offline store cannot be used.
       }
     }
-    const message = error instanceof DaemonError ? error.message
-      : queue?.canQueue(request) && !connectionFailed(error)
-        ? "O Agent Trace não confirmou a escrita. Confira o painel antes de repeti-la."
-        : unavailable;
+    const message =
+      error instanceof DaemonError
+        ? error.message
+        : queue?.canQueue(request) && !connectionFailed(error)
+          ? "O Agent Trace não confirmou a escrita. Confira o painel antes de repeti-la."
+          : unavailable;
     if (method === "tools/call") reply(errorResult(message));
     else fail(-32000, message);
   } finally {

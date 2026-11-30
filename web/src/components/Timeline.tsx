@@ -94,7 +94,8 @@ export function EmptyState({ filtered = false }: { filtered?: boolean }) {
       </p>
       {!filtered && (
         <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] px-4 py-3 font-mono text-[11px] text-slate-400">
-          <span className="text-emerald-400">POST</span> /mcp?agent=<span className="text-amber-300">backend</span>&amp;project=
+          <span className="text-emerald-400">POST</span> /mcp?agent=<span className="text-amber-300">backend</span>
+          &amp;project=
           <span className="text-amber-300">meu-app</span>
         </div>
       )}
@@ -150,13 +151,10 @@ export function TimelinePane({
     if (!node) return;
     focused.current = focusEventId;
     node.scrollIntoView({ behavior: "smooth", block: "center" });
-    node.animate(
-      [
-        { boxShadow: "0 0 0 2px rgba(96,165,250,0.7)" },
-        { boxShadow: "0 0 0 2px rgba(96,165,250,0)" },
-      ],
-      { duration: 1600, easing: "ease-out" },
-    );
+    node.animate([{ boxShadow: "0 0 0 2px rgba(96,165,250,0.7)" }, { boxShadow: "0 0 0 2px rgba(96,165,250,0)" }], {
+      duration: 1600,
+      easing: "ease-out",
+    });
   }, [focusEventId, events.length, visibleCount, events]);
 
   if (events.length === 0) return <EmptyState filtered={filtered} />;

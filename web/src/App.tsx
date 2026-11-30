@@ -101,10 +101,7 @@ export default function App() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  const agentsById = useMemo(
-    () => new Map(trace.agents.map((agent) => [agent.id, agent])),
-    [trace.agents],
-  );
+  const agentsById = useMemo(() => new Map(trace.agents.map((agent) => [agent.id, agent])), [trace.agents]);
 
   const workspaces = trace.workspaces ?? [];
 
@@ -205,10 +202,7 @@ export default function App() {
     return trace.sessions.filter((session) => session.project?.toLowerCase() === needle);
   }, [trace.sessions, workspace]);
 
-  const scopedSessionIds = useMemo(
-    () => new Set(scopedSessions.map((session) => session.id)),
-    [scopedSessions],
-  );
+  const scopedSessionIds = useMemo(() => new Set(scopedSessions.map((session) => session.id)), [scopedSessions]);
 
   const scopeAgents = useMemo(() => {
     if (!workspace) return trace.agents;
@@ -218,14 +212,13 @@ export default function App() {
 
   const visibleAgents = useMemo(
     () =>
-      (selectedAgentIds.length > 0
-        ? scopeAgents.filter((agent) => selectedAgentIds.includes(agent.id))
-        : scopeAgents),
+      selectedAgentIds.length > 0 ? scopeAgents.filter((agent) => selectedAgentIds.includes(agent.id)) : scopeAgents,
     [scopeAgents, selectedAgentIds],
   );
 
   const scopedQuestions = useMemo(
-    () => (workspace ? trace.questions.filter((question) => scopedSessionIds.has(question.session_id)) : trace.questions),
+    () =>
+      workspace ? trace.questions.filter((question) => scopedSessionIds.has(question.session_id)) : trace.questions,
     [trace.questions, scopedSessionIds, workspace],
   );
 
@@ -254,7 +247,8 @@ export default function App() {
       }
       if (term) {
         const agent = agentsById.get(event.agent_id);
-        const haystack = `${event.text} ${event.tags.join(" ")} ${KIND_META[event.kind].label} ${agent?.name ?? ""}`.toLowerCase();
+        const haystack =
+          `${event.text} ${event.tags.join(" ")} ${KIND_META[event.kind].label} ${agent?.name ?? ""}`.toLowerCase();
         if (!haystack.includes(term)) return false;
       }
       return true;
@@ -265,13 +259,9 @@ export default function App() {
     search.trim() || selectedKinds.length > 0 || decisionsOnly || selectedSessionId || selectedAgentIds.length > 0,
   );
 
-  const activeCount = visibleAgents.filter(
-    (agent) => agent.status === "working" || agent.status === "waiting",
-  ).length;
+  const activeCount = visibleAgents.filter((agent) => agent.status === "working" || agent.status === "waiting").length;
 
-  const selectedSession = selectedSessionId
-    ? trace.sessions.find((session) => session.id === selectedSessionId)
-    : null;
+  const selectedSession = selectedSessionId ? trace.sessions.find((session) => session.id === selectedSessionId) : null;
 
   const selectedSessionLabel = selectedSession
     ? `${selectedSession.title || "sessão"} · ${dayLabel(selectedSession.started_at)}`
@@ -320,7 +310,8 @@ export default function App() {
       const next = !current;
       localStorage.setItem("agent-trace-sound", next ? "1" : "0");
       if (next) {
-        const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        const Ctx =
+          window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
         if (Ctx && !audioRef.current) audioRef.current = new Ctx();
         void audioRef.current?.resume();
         beep(audioRef.current);
@@ -386,7 +377,9 @@ export default function App() {
       if (!seenQuestionsRef.current.has(question.id)) {
         seenQuestionsRef.current.add(question.id);
         if (questionsReadyRef.current && soundOn) {
-          const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+          const Ctx =
+            window.AudioContext ??
+            (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
           if (Ctx && !audioRef.current) audioRef.current = new Ctx();
           beep(audioRef.current);
         }
@@ -551,12 +544,7 @@ export default function App() {
           </>
         ) : mode === "boards" ? (
           <main className="min-h-0 flex-1">
-            <KanbanView
-              trace={trace}
-              agentsById={agentsById}
-              workspace={workspace}
-              onNotice={setNotice}
-            />
+            <KanbanView trace={trace} agentsById={agentsById} workspace={workspace} onNotice={setNotice} />
           </main>
         ) : (
           <main className="min-h-0 flex-1">
@@ -591,10 +579,7 @@ export default function App() {
       )}
 
       {canControlQuota && (
-        <QuotaProbeWidget
-          offsetForPanel={mode === "trace" && decisionsOpen}
-          onOpenSettings={openQuotaSettings}
-        />
+        <QuotaProbeWidget offsetForPanel={mode === "trace" && decisionsOpen} onOpenSettings={openQuotaSettings} />
       )}
 
       {notice && (

@@ -4,7 +4,8 @@ import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 
 export function openStorage() {
-  const path = process.env.AGENT_TRACE_CODEX_DB ||
+  const path =
+    process.env.AGENT_TRACE_CODEX_DB ||
     join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "agent-trace", "codex.db");
   if (path === "off") return null;
   let db;

@@ -64,7 +64,8 @@ interface CardSnapshot {
   rect: DOMRect;
 }
 
-function dropIndex(container: HTMLElement, draggingId: string | null, clientY: number): number {  const cards = [...container.querySelectorAll<HTMLElement>("[data-card-id]")].filter(
+function dropIndex(container: HTMLElement, draggingId: string | null, clientY: number): number {
+  const cards = [...container.querySelectorAll<HTMLElement>("[data-card-id]")].filter(
     (node) => node.dataset.cardId !== draggingId,
   );
   for (const [index, node] of cards.entries()) {
@@ -103,9 +104,9 @@ export function KanbanView({
   }, [trace.boards, workspace]);
 
   const boardProject = workspace === NO_WORKSPACE ? null : workspace;
-  const [boardDialog, setBoardDialog] = useState<
-    { mode: "create" } | { mode: "edit"; board: BoardSummary } | null
-  >(null);
+  const [boardDialog, setBoardDialog] = useState<{ mode: "create" } | { mode: "edit"; board: BoardSummary } | null>(
+    null,
+  );
   const [editingCardId, setEditingCardId] = useState<string | null>(null);
   const [addingList, setAddingList] = useState(false);
   const [listTitle, setListTitle] = useState("");
@@ -268,8 +269,7 @@ export function KanbanView({
                 from: previous.rect,
                 to: next.rect,
                 toList:
-                  board.querySelector<HTMLElement>(`[data-list-id="${card.list_id}"]`)?.getBoundingClientRect() ??
-                  null,
+                  board.querySelector<HTMLElement>(`[data-list-id="${card.list_id}"]`)?.getBoundingClientRect() ?? null,
                 viewport,
               })
             : null;
@@ -326,7 +326,13 @@ export function KanbanView({
               gsap.fromTo(
                 node,
                 { autoAlpha: 0, scale: 0.97 },
-                { autoAlpha: 1, scale: 1, duration: 0.24, ease: "back.out(1.4)", clearProps: "opacity,visibility,transform" },
+                {
+                  autoAlpha: 1,
+                  scale: 1,
+                  duration: 0.24,
+                  ease: "back.out(1.4)",
+                  clearProps: "opacity,visibility,transform",
+                },
               );
               glow(node, agent.color);
             },
@@ -536,13 +542,7 @@ export function KanbanView({
             <Icon name="plus" size={14} /> Criar primeiro quadro
           </button>
         )}
-        {boardDialog && (
-          <BoardDialog
-            mode="create"
-            onClose={() => setBoardDialog(null)}
-            onSubmit={createBoard}
-          />
-        )}
+        {boardDialog && <BoardDialog mode="create" onClose={() => setBoardDialog(null)} onSubmit={createBoard} />}
       </div>
     );
   }
@@ -891,10 +891,7 @@ export function KanbanView({
         )}
 
         {chip && (
-          <div
-            ref={chipRef}
-            className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2"
-          >
+          <div ref={chipRef} className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2">
             <div
               className="flex items-center gap-2 rounded-full border bg-[#0b111c]/95 py-1.5 pl-1.5 pr-3 shadow-2xl shadow-black/50 backdrop-blur"
               style={{ borderColor: `${chip.agent.color}55` }}
@@ -1030,7 +1027,10 @@ function CardTile({
             </span>
           )}
           {agent && (
-            <span className="ml-auto inline-flex items-center gap-1" title={`${agent.name} · ${relativeTime(card.updated_at)}`}>
+            <span
+              className="ml-auto inline-flex items-center gap-1"
+              title={`${agent.name} · ${relativeTime(card.updated_at)}`}
+            >
               <Avatar agent={agent} size={16} />
             </span>
           )}

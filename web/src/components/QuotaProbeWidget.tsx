@@ -237,19 +237,20 @@ export function QuotaProbeWidget({
                 )}
               </p>
               <p className="mt-1 text-[11px] leading-snug text-slate-400">{report.message}</p>
-              {details.length > 0 && (
-                <p className="mt-1 text-[10px] text-slate-500">{details.join(" · ")}</p>
-              )}
+              {details.length > 0 && <p className="mt-1 text-[10px] text-slate-500">{details.join(" · ")}</p>}
               {report.source === "database" && !report.current_ip && (
                 <p className="mt-1 text-[10px] leading-snug text-amber-200/70">
                   Não consegui descobrir o IP público atual; só consultei o banco.
                 </p>
               )}
-              {report.source === "database" && report.limited === true && report.reset_at != null && report.reset_at <= now && (
-                <p className="mt-1 text-[10px] leading-snug text-amber-200/70">
-                  A janela do banco já venceu; limpe o campo para testar o IP atual de verdade.
-                </p>
-              )}
+              {report.source === "database" &&
+                report.limited === true &&
+                report.reset_at != null &&
+                report.reset_at <= now && (
+                  <p className="mt-1 text-[10px] leading-snug text-amber-200/70">
+                    A janela do banco já venceu; limpe o campo para testar o IP atual de verdade.
+                  </p>
+                )}
             </div>
           ) : (
             <p className="mt-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2.5 py-2 text-[11px] leading-snug text-slate-500">
@@ -282,11 +283,7 @@ export function QuotaProbeWidget({
         <span className={`text-[10px] font-medium ${report ? meta.text : "text-slate-500"}`}>
           {report ? statusLabel(report) : "testar"}
         </span>
-        <Icon
-          name="chevron"
-          size={12}
-          className={`text-slate-500 transition ${open ? "rotate-180" : ""}`}
-        />
+        <Icon name="chevron" size={12} className={`text-slate-500 transition ${open ? "rotate-180" : ""}`} />
       </button>
     </div>
   );

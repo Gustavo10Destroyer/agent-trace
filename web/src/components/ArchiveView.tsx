@@ -141,7 +141,9 @@ export function ArchiveView({
                 }`}
               >
                 {option.label}
-                <span className={`rounded-full px-1.5 text-[9px] tabular-nums ${active ? "bg-white/10 text-slate-300" : "bg-white/[0.04] text-slate-500"}`}>
+                <span
+                  className={`rounded-full px-1.5 text-[9px] tabular-nums ${active ? "bg-white/10 text-slate-300" : "bg-white/[0.04] text-slate-500"}`}
+                >
                   {count}
                 </span>
               </button>
@@ -186,13 +188,17 @@ export function ArchiveView({
                   className="group rounded-xl border border-white/[0.06] bg-white/[0.015] px-3 py-2.5 transition hover:border-white/[0.12] hover:bg-white/[0.03] sm:px-4"
                 >
                   <div className="flex items-start gap-3">
-                    <span className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border ${meta.ring} ${meta.color}`}>
+                    <span
+                      className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg border ${meta.ring} ${meta.color}`}
+                    >
                       <Icon name={meta.icon} size={14} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         <span className="truncate text-[13px] font-semibold text-slate-100">{item.title}</span>
-                        <span className={`rounded-full border px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wide ${meta.ring} ${meta.color}`}>
+                        <span
+                          className={`rounded-full border px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wide ${meta.ring} ${meta.color}`}
+                        >
                           {meta.label}
                         </span>
                         {item.labels.slice(0, 4).map((label) => (

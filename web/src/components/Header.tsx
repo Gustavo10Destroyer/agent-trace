@@ -41,7 +41,10 @@ export function Header({
   onWorkspaceChange: (workspace: string | null) => void;
   onCreateWorkspace: (input: WorkspaceInput) => Promise<WorkspaceSummary>;
   canCreateWorkspace: boolean;
-  onUpdateWorkspace: (workspaceId: string, patch: { name?: string; description?: string | null }) => Promise<WorkspaceSummary>;
+  onUpdateWorkspace: (
+    workspaceId: string,
+    patch: { name?: string; description?: string | null },
+  ) => Promise<WorkspaceSummary>;
   onSetWorkspacePath: (workspaceId: string, path: string) => Promise<WorkspaceSummary>;
   canUpdateWorkspace: boolean;
   connection: ConnectionStatus;
@@ -177,7 +180,10 @@ export function Header({
           >
             <span className="relative flex h-1.5 w-1.5">
               {connection !== "online" && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" style={{ backgroundColor: connectionMeta.color }} />
+                <span
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-60"
+                  style={{ backgroundColor: connectionMeta.color }}
+                />
               )}
               <span className="relative h-1.5 w-1.5 rounded-full" style={{ backgroundColor: connectionMeta.color }} />
             </span>

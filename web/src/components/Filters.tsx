@@ -34,7 +34,11 @@ export function Filters({
     <div className="border-b border-white/[0.05] bg-[#070b12]/40 px-4 py-2 sm:px-6">
       <div className="flex flex-wrap items-center gap-1.5">
         <div className="relative min-w-[140px] max-w-xs flex-1 sm:max-w-[220px]">
-          <Icon name="search" size={13} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600" />
+          <Icon
+            name="search"
+            size={13}
+            className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600"
+          />
           <input
             value={search}
             onChange={(event) => onSearch(event.target.value)}
@@ -78,7 +82,11 @@ export function Filters({
                 style={
                   selected
                     ? { borderColor: `${meta.color}66`, backgroundColor: `${meta.color}18`, color: meta.color }
-                    : { borderColor: "rgba(255,255,255,0.06)", backgroundColor: "rgba(255,255,255,0.02)", color: "#94a3b8" }
+                    : {
+                        borderColor: "rgba(255,255,255,0.06)",
+                        backgroundColor: "rgba(255,255,255,0.02)",
+                        color: "#94a3b8",
+                      }
                 }
                 title={meta.label}
               >
@@ -103,7 +111,11 @@ export function Filters({
                 style={
                   selected
                     ? { borderColor: `${meta.color}66`, backgroundColor: `${meta.color}18`, color: meta.color }
-                    : { borderColor: "rgba(255,255,255,0.06)", backgroundColor: "rgba(255,255,255,0.02)", color: "#94a3b8" }
+                    : {
+                        borderColor: "rgba(255,255,255,0.06)",
+                        backgroundColor: "rgba(255,255,255,0.02)",
+                        color: "#94a3b8",
+                      }
                 }
               >
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: meta.color }} />
@@ -142,7 +154,9 @@ export function Filters({
         )}
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="hidden text-[10px] tabular-nums text-slate-600 sm:inline">{count} evento{count === 1 ? "" : "s"}</span>
+          <span className="hidden text-[10px] tabular-nums text-slate-600 sm:inline">
+            {count} evento{count === 1 ? "" : "s"}
+          </span>
           <div className="flex items-center rounded-lg border border-white/[0.07] bg-white/[0.02] p-0.5 sm:hidden">
             <button
               type="button"

@@ -134,18 +134,16 @@ export function BoardDialog({
             <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-slate-500">
               Listas iniciais
             </span>
-            <input
-              value={lists}
-              onChange={(event) => setLists(event.target.value)}
-              className={FIELD}
-            />
+            <input value={lists} onChange={(event) => setLists(event.target.value)} className={FIELD} />
             <span className="mt-1.5 block text-[11px] text-slate-600">
               Separe por vírgulas. Você pode adicionar, renomear e mover listas depois.
             </span>
           </label>
         )}
 
-        {error && <p className="rounded-lg border border-red-400/20 bg-red-400/5 px-3 py-2 text-xs text-red-300">{error}</p>}
+        {error && (
+          <p className="rounded-lg border border-red-400/20 bg-red-400/5 px-3 py-2 text-xs text-red-300">{error}</p>
+        )}
       </div>
     </Modal>
   );

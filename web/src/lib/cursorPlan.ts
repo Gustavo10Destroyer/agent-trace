@@ -40,10 +40,7 @@ export interface CursorPlanInput {
 export function intersectsViewport(rect: Rect, viewport: ViewportSize): boolean {
   if (rect.width <= 0 || rect.height <= 0) return false;
   return (
-    rect.left + rect.width > 0 &&
-    rect.left < viewport.width &&
-    rect.top + rect.height > 0 &&
-    rect.top < viewport.height
+    rect.left + rect.width > 0 && rect.left < viewport.width && rect.top + rect.height > 0 && rect.top < viewport.height
   );
 }
 

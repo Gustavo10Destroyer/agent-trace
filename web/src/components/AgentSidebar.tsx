@@ -144,12 +144,23 @@ function AgentCard({
   return (
     <div
       className={`rounded-xl border transition ${
-        selected ? "border-white/20 bg-white/[0.06]" : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.03]"
+        selected
+          ? "border-white/20 bg-white/[0.06]"
+          : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.03]"
       } ${highlighted && !selected ? "bg-amber-400/[0.04]" : ""}`}
     >
       <div className={`flex items-start gap-2 p-2 ${child ? "pl-2" : ""}`}>
-        <button type="button" onClick={onToggle} className="relative mt-0.5 shrink-0" title={selected ? "Remover filtro" : "Filtrar por este agente"}>
-          <Avatar agent={agent} size={child ? 26 : 34} className={selected ? "ring-2 ring-white/30 ring-offset-2 ring-offset-slate-950" : ""} />
+        <button
+          type="button"
+          onClick={onToggle}
+          className="relative mt-0.5 shrink-0"
+          title={selected ? "Remover filtro" : "Filtrar por este agente"}
+        >
+          <Avatar
+            agent={agent}
+            size={child ? 26 : 34}
+            className={selected ? "ring-2 ring-white/30 ring-offset-2 ring-offset-slate-950" : ""}
+          />
           <span
             className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-slate-950"
             style={{ backgroundColor: STATUS_META[agent.status].color }}
@@ -227,7 +238,13 @@ function AgentCard({
               <span className="min-w-0 flex-1">
                 <span className="block truncate">{item.title || "sessão sem título"}</span>
                 <span className="text-[10px] text-slate-600">
-                  {new Date(item.started_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })} · {item.status}
+                  {new Date(item.started_at).toLocaleString("pt-BR", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}{" "}
+                  · {item.status}
                 </span>
               </span>
             </button>
@@ -235,7 +252,11 @@ function AgentCard({
         </div>
       )}
 
-      {editing && <div className="px-2 pb-2"><AgentEditor agent={agent} onSave={save} onCancel={() => setEditing(false)} /></div>}
+      {editing && (
+        <div className="px-2 pb-2">
+          <AgentEditor agent={agent} onSave={save} onCancel={() => setEditing(false)} />
+        </div>
+      )}
     </div>
   );
 }
@@ -330,7 +351,9 @@ export function AgentSidebar(props: AgentSidebarProps) {
         <div className="flex items-center justify-between px-3.5 pb-2 pt-4">
           <div className="flex items-center gap-2">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Agentes</h2>
-            <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-slate-400">{agents.length}</span>
+            <span className="rounded-full bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+              {agents.length}
+            </span>
           </div>
           <div className="flex items-center gap-1">
             {selectedAgentIds.length > 0 && (
