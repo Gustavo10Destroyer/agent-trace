@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "agent-trace": {
+      "type": "stdio",
+      "command": "bun",
+      "cwd": "./",
+      "args": ["bridge.mjs"],
+      "tool_timeout_sec": 86402,
+      "env_vars": [
+        "AGENT_TRACE_URL",
+        "AGENT_TRACE_TOKEN",
+        "AGENT_TRACE_PROJECT",
+        "AGENT_TRACE_HOME",
+        "AGENT_TRACE_AGENT",
+        "AGENT_TRACE_CODEX_DB",
+        "XDG_CACHE_HOME"
+      ]
+    }
+  }
+}

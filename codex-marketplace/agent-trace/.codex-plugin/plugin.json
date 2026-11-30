@@ -1,0 +1,10 @@
+{
+  "name": "agent-trace",
+  "version": "0.1.0",
+  "description": "Timeline, status e quadros kanban do Agent Trace no Codex.",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Agent Trace",
+    "shortDescription": "Acompanhe as decisões do Codex e compartilhe quadros kanban."
+  }
+}
